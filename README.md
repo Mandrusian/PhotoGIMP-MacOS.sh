@@ -1,16 +1,16 @@
-# PhotoGIMP macOS Installer
+# PhotoGIMP macOS installer
 
-An automated Bash installer to configure [Diolinux PhotoGIMP](https://github.com/Diolinux/PhotoGIMP) on macOS for **GIMP 3.x** (and **GIMP 2.10** when paired with a 2.10 PhotoGIMP archive).
+A Bash script that sets up [Diolinux PhotoGIMP](https://github.com/Diolinux/PhotoGIMP) on macOS for GIMP 3.x (and GIMP 2.10, if you pair it with a 2.10 PhotoGIMP archive).
 
 ## Prerequisites
 
-1. **macOS** with [GIMP](https://www.gimp.org/downloads/) installed (3.x or 2.10).
-2. **Launch GIMP at least once and quit it** (`Cmd + Q`) before running the installer so GIMP generates its default profile directory under `~/Library/Application Support/GIMP/`.
+1. macOS with [GIMP](https://www.gimp.org/downloads/) installed (3.x or 2.10).
+2. Open GIMP at least once and quit it (`Cmd + Q`) before running the installer, so GIMP creates its default profile directory under `~/Library/Application Support/GIMP/`.
 3. Either:
-   - Run the installer with `--download` to fetch `PhotoGIMP.zip` automatically via `curl`, **or**
-   - Manually download the [PhotoGIMP release archive](https://github.com/Diolinux/PhotoGIMP/releases/latest) into `~/Downloads`.
+   - Run the installer with `--download` to fetch `PhotoGIMP.zip` with `curl`, or
+   - Download the [PhotoGIMP release archive](https://github.com/Diolinux/PhotoGIMP/releases/latest) into `~/Downloads`.
 
-## Quick Start
+## Quick start
 
 1. Clone this repository (or download `photogimpmac.sh`):
    ```bash
@@ -19,7 +19,7 @@ An automated Bash installer to configure [Diolinux PhotoGIMP](https://github.com
    chmod +x photogimpmac.sh
    ```
 
-2. Preview what the installer will do without changing any files:
+2. See what the installer would do without changing any files:
    ```bash
    ./photogimpmac.sh --dry-run
    ```
@@ -29,11 +29,11 @@ An automated Bash installer to configure [Diolinux PhotoGIMP](https://github.com
      ```bash
      ./photogimpmac.sh
      ```
-   - Or downloading the latest release automatically:
+   - Or let it download the latest release:
      ```bash
      ./photogimpmac.sh --download
      ```
-   - Or specifying a custom archive path:
+   - Or point it at an archive somewhere else:
      ```bash
      ./photogimpmac.sh --zip /path/to/PhotoGIMP.zip
      ```
@@ -54,7 +54,7 @@ An automated Bash installer to configure [Diolinux PhotoGIMP](https://github.com
 | `--no-backup` | Skip creating a timestamped backup before installing |
 | `--skip-running-check` | Skip checking whether GIMP is currently running |
 
-## What the Installer Does
+## What the installer does
 
 1. Detects your installed GIMP binary (`/Applications/GIMP.app`, `/Applications/GIMP-3.0.app`, `/Applications/GIMP-2.10.app`, `~/Applications/...`, or `PATH`) and reads its version.
 2. Verifies your GIMP profile directory exists (e.g., `~/Library/Application Support/GIMP/3.0` or `2.10`) and that GIMP is not currently running.
@@ -62,17 +62,17 @@ An automated Bash installer to configure [Diolinux PhotoGIMP](https://github.com
 4. Creates a timestamped backup of your existing profile at `~/Library/Application Support/GIMP/GIMP-backup-YYYYMMDD-HHMMSS/`.
 5. Copies PhotoGIMP configuration files (including dotfiles) into your GIMP profile directory and cleans up temporary files on exit.
 
-## Restoring a Backup
+## Restoring a backup
 
-If you ever want to revert to your previous GIMP configuration:
+To go back to your previous GIMP configuration:
 
 1. Quit GIMP (`Cmd + Q`).
 2. Open `~/Library/Application Support/GIMP/` in Finder (`Cmd + Shift + G`).
 3. Replace your version folder (for example, `3.0`) with the folder inside the `GIMP-backup-*` directory.
 
-## Running Tests
+## Running tests
 
-The repository includes an isolated smoke/integration test suite that uses temporary directories and mocked `gimp`/`curl`/`pgrep` executables so your real GIMP configuration is never touched:
+The smoke/integration tests run in temporary directories with mocked `gimp`/`curl`/`pgrep` executables, so they never touch your real GIMP configuration:
 
 ```bash
 ./tests/test_photogimpmac.sh
